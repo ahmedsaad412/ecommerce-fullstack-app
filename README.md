@@ -20,28 +20,32 @@ frontend/  → Angular App
 
 ## 🔐 Authentication
 
-* Register / Login using JWT
-* Role-based system:
-
-  * Admin
-  * ProductOwner
-  * User
+- Register / Login using JWT
+- Role-based access control
 
 ---
 
+## 👥 Roles and Permissions
+
+### Administrator (Admin)
+Manages product categories. Future enhancements will grant full system control.
+
+### Product Owner
+Creates and manages products. Access is limited to their own products only.  
+*(Cart functionality is not available for this role.)*
+
+### User
+Browses products and filters by category.  
+Has a personal cart with:
+- Item-level subtotal  
+- Overall total  
+- Ability to increase, decrease, or remove items
+  
 ## 🛍️ Products & Categories
 
-* Admin:
-
-  * Add Categories
-* ProductOwner:
-
-  * Add Products
-  * View only their products
-* Users:
-
-  * View all products
-  * Filter by category
+- Admin: Manage categories  
+- Product Owner: Manage own products  
+- Users: Browse and filter products
 
 ---
 
@@ -111,12 +115,14 @@ http://localhost:4200
 
 * POST `/api/auth/login`
 * POST `/api/auth/register`
+## Categories
 
+* POST `/api/Categories`
+* GET `/api/Categories` => to get list of categories used in dropdown .
+* Delete `/api/Categories?categoryId=1`
 ## Products
-
-* GET `/api/products`
-* GET `/api/products?categoryId=1`
-
+* GET `/api/products?categoryId=1`=> to return all product for user role
+* GET `/api/products/my-products?categoryId=1` => to return all products for ProductOwner role
 ## Cart
 
 * POST `/api/cart/add`
@@ -162,9 +168,11 @@ password: 123456
 
 # 🚀 Future Improvements
 
-* Orders system
-* Payment integration
-* UI enhancements
+Checkout & Orders System
+Pagination & Search
+Refresh Tokens
+Wishlist Feature
+Payment Integration
 
 ---
 
