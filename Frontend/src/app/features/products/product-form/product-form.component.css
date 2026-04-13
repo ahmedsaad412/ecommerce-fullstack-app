@@ -1,0 +1,57 @@
+.product-form-container {
+  padding: 8px;
+  background: white;
+  border-radius: 12px;
+}
+
+.form-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 24px;
+}
+
+.modern-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-actions {
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 0 !important;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+::ng-deep .mat-mdc-dialog-container {
+  padding: 24px !important;
+  border-radius: 16px !important;
+}
+
+mat-flat-button {
+  padding: 0 24px;
+  height: 44px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+mat-flat-button:not([disabled]):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}

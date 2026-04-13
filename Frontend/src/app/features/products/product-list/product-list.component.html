@@ -1,0 +1,66 @@
+<div class="products-container">
+  <header class="products-header">
+    <div class="header-content">
+      <h1 class="vibrant-text">Our Products</h1>
+      <div class="header-actions">
+        <mat-form-field appearance="outline" class="category-filter">
+          <mat-label>Filter by Category</mat-label>
+          <mat-select [(ngModel)]="selectedCategoryId" (selectionChange)="onCategoryChange()">
+            <mat-option [value]="undefined">All Categories</mat-option>
+            <mat-option *ngFor="let cat of categories" [value]="cat.id">
+              {{ cat.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <button mat-flat-button color="accent" *ngIf="isProductOwner" (click)="toggleAddProductForm()" class="add-product-btn">
+          <mat-icon>{{ showAddProductForm ? 'close' : 'add' }}</mat-icon>
+          {{ showAddProductForm ? 'Cancel' : 'Add Product' }}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Inline Product Form -->
+  <div class="inline-form-container" *ngIf="showAddProductForm">
+    <app-product-form (finished)="onProductFinished($event)"></app-product-form>
+  </div>
+
+
+  <div *ngIf="loading" class="spinner-container">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading && products.length === 0" class="empty-state">
+    <mat-icon>inventory_2</mat-icon>
+    <p>No products found in this category.</p>
+  </div>
+
+  <div class="products-grid" *ngIf="!loading">
+    <mat-card class="product-card glass-card" *ngFor="let product of products">
+      <div class="card-image-placeholder">
+        <mat-icon>shopping_bag</mat-icon>
+      </div>
+      <mat-card-header>
+        <mat-card-title>{{ product.name }}</mat-card-title>
+        <mat-card-subtitle>{{ product.categoryName }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="description">{{ product.description }}</p>
+        <div class="product-info-row">
+          <span class="price-tag">{{ product.price | currency }}</span>
+          <span class="stock-badge" [class.out-of-stock]="product.stock === 0">
+            {{ product.stock > 0 ? product.stock + ' in stock' : 'Out of Stock' }}
+          </span>
+        </div>
+      </mat-card-content>
+      <mat-card-actions align="end">
+        <button mat-flat-button color="primary" 
+                (click)="addToCart(product)" 
+                [disabled]="product.stock === 0">
+          
+          Add to Cart
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

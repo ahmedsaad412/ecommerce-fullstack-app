@@ -1,0 +1,69 @@
+<div class="app-layout">
+  <mat-toolbar color="primary" class="main-navbar glass-navbar">
+    <div class="navbar-container">
+      <div class="brand" routerLink="/">
+        <span class="brand-name">EcoShop</span>
+      </div>
+  <ng-container *ngIf="currentUser$ | async as user;">
+      <div class="nav-links" *ngIf="user.role != 'Admin'">
+        <a mat-button routerLink="/products" routerLinkActive="active-link">Products</a>
+      <ng-container *ngIf="currentUser$ | async as user">
+  <a mat-button 
+     routerLink="/cart" 
+     routerLinkActive="active-link" 
+     class="cart-link" 
+     *ngIf="user.role === 'User'">
+    <span>Cart</span>
+  </a>
+</ng-container>
+
+      </div>
+</ng-container>
+      <div class="auth-section">
+        <ng-container *ngIf="currentUser$ | async as user; else guest">
+          <button mat-button [matMenuTriggerFor]="userMenu" class="user-btn">
+            {{ user.userName }}
+          </button>
+          <mat-menu #userMenu="matMenu" class="modern-menu">
+            <button mat-menu-item routerLink="/admin" *ngIf="user.role === 'Admin'">
+              <span>Admin Panel</span>
+            </button>
+          
+            <button mat-menu-item (click)="logout()">
+              <span>Logout</span>
+            </button>
+          </mat-menu>
+        </ng-container>
+        <ng-template #guest>
+          <button mat-flat-button color="accent" routerLink="/auth/login" class="login-btn">
+            Login
+          </button>
+        </ng-template>
+      </div>
+    </div>
+  </mat-toolbar>
+
+  <main class="main-content">
+    <div class="admin-actions-container" *ngIf="currentUser$ | async as user">
+      <!-- Admin Only Actions -->
+      <ng-container *ngIf="user.role === 'Admin'">
+        <div class="action-bar">
+          <button mat-flat-button color="accent" (click)="toggleAddCategoryForm()" class="add-category-btn">
+            <mat-icon>{{ showAddCategoryForm ? 'close' : 'add' }}</mat-icon>
+            {{ showAddCategoryForm ? 'Cancel' : 'Add Category' }}
+          </button>
+        </div>
+
+        <div class="inline-form-wrapper" *ngIf="showAddCategoryForm">
+          <app-category-form (finished)="onCategoryFinished($event)"></app-category-form>
+        </div>
+      </ng-container>
+    </div>
+
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="main-footer">
+    <p>&copy; 2026 EcoShop. Built with &hearts; and Angular.</p>
+  </footer>
+</div>
