@@ -24,9 +24,9 @@ namespace ECommerce.API.Migrations
                 columns: new[] { "Id", "UserName", "PasswordHash", "RoleId" },
                 values: new object[,]
                 {
-                  { 1, "admin", "123456", 1 },
-                  { 2, "owner1", "123456", 2 },
-                  { 3, "user1", "123456", 3 }
+                  { 1, "admin", "AQAAAAIAAYagAAAAENPC8EI8zJ2D1/M5ahWta0LocnZJHym1sa2eTmnA+nnnlG8sBr7XFJi0/XzCCfc04Q==", 1 },
+                  { 2, "owner1", "AQAAAAIAAYagAAAAENPC8EI8zJ2D1/M5ahWta0LocnZJHym1sa2eTmnA+nnnlG8sBr7XFJi0/XzCCfc04Q==", 2 },
+                  { 3, "user1", "AQAAAAIAAYagAAAAENPC8EI8zJ2D1/M5ahWta0LocnZJHym1sa2eTmnA+nnnlG8sBr7XFJi0/XzCCfc04Q==", 3 }
                 });
 
             migrationBuilder.InsertData(
